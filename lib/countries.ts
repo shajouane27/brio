@@ -15,6 +15,15 @@ export interface TraditionLitteraire {
   tradition_poetique?: string
 }
 
+/** Titres des sections de la fiche de révision, dans la langue du pays. */
+export interface FicheSections {
+  points_cles: string
+  definitions: string
+  a_retenir: string
+  exemples: string
+  astuce: string
+}
+
 export interface CountryConfig {
   pays_id: PaysId
   nom: string
@@ -26,6 +35,7 @@ export interface CountryConfig {
   primaire: string[]
   college: string[]
   tradition_litteraire: TraditionLitteraire
+  fiche_sections: FicheSections
 }
 
 // ─── France ────────────────────────────────────────────────────────────────
@@ -84,6 +94,13 @@ export const FR_FR: CountryConfig = {
       ode, ballade. Références : Ronsard, Du Bellay, Baudelaire (Fleurs du Mal),
       Verlaine (musicalité), Rimbaud (images fortes), Apollinaire (vers libre).
     `,
+  },
+  fiche_sections: {
+    points_cles: 'Points clés',
+    definitions: 'Définitions importantes',
+    a_retenir: 'À retenir absolument',
+    exemples: 'Exemples',
+    astuce: 'Astuce mémoire',
   },
 }
 
@@ -148,6 +165,13 @@ export const PT_PT: CountryConfig = {
       Referências : Camões (Os Lusíadas, Rimas), Fernando Pessoa e seus hétéronimos,
       Sophia de Mello Breyner Andresen (claridade e Mar).
     `,
+  },
+  fiche_sections: {
+    points_cles: 'Pontos-chave',
+    definitions: 'Definições importantes',
+    a_retenir: 'A reter obrigatoriamente',
+    exemples: 'Exemplos',
+    astuce: 'Dica de memorização',
   },
 }
 

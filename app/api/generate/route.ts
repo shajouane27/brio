@@ -155,34 +155,36 @@ RÈGLES :
 - N'écris JAMAIS la réponse dans le champ "question".`
 
     } else if (type === 'fiche') {
+      const fs = countryConfig.fiche_sections
       prompt = `Tu es un professeur pour le niveau ${niveau || 'lycée'}.
 
 CONTEXTE PÉDAGOGIQUE :
 ${formatPeda}
 
 Rédige UNIQUEMENT en ${langue} une FICHE DE RÉVISION synthétique, lisible en 5 minutes maximum.
+TOUT le contenu, Y COMPRIS les titres des sections, doit être écrit en ${langue}. Les titres de section ci-dessous sont déjà fournis dans la bonne langue : recopie-les EXACTEMENT tels quels, ne les traduis pas en français.
 
 COURS :
 ${courseText}
 
-Réponds UNIQUEMENT en Markdown, en respectant EXACTEMENT cette structure (utilise ces titres précis) :
+Réponds UNIQUEMENT en Markdown, en respectant EXACTEMENT cette structure (utilise ces titres précis, tels quels) :
 
-# [Titre de la leçon]
+# [Titre de la leçon dans la langue du cours]
 
-## Points clés
+## ${fs.points_cles}
 Liste à puces de 5 à 7 notions essentielles à retenir. Chaque puce est COURTE (une ligne).
 
-## Définitions importantes
+## ${fs.definitions}
 Les termes clés, chacun en gras suivi de sa définition en une seule ligne. Exemple :
 - **Terme** : définition courte et claire.
 
-## À retenir absolument
+## ${fs.a_retenir}
 2 à 3 règles ou formules incontournables. Mets CHACUNE sur une ligne de citation (commence la ligne par "> ") pour qu'elle soit encadrée.
 
-## Exemples
+## ${fs.exemples}
 2 à 3 exemples concrets et faciles à mémoriser, en puces.
 
-## Astuce mémoire
+## ${fs.astuce}
 Un seul moyen mnémotechnique ou une astuce simple pour retenir l'essentiel.
 
 SCHÉMA (si pertinent) : Si le cours contient des circuits électriques, des molécules, des figures géométriques ou des schémas scientifiques, génère le SVG correspondant en code (une balise <svg>…</svg> autonome, avec un viewBox défini, sans largeur/hauteur fixes en pixels pour rester responsive). Le SVG sera rendu directement dans l'app.
@@ -191,6 +193,7 @@ RÈGLES :
 - Reste synthétique : on doit pouvoir lire la fiche en 5 minutes.
 - Pas d'émojis. Markdown propre (titres ##, puces -, gras ** pour les termes).
 - Adapte le vocabulaire au niveau ${niveau || 'lycée'}.
+- Les titres de section sont EXACTEMENT ceux fournis ci-dessus, dans la langue du cours — jamais en français si le cours est en portugais.
 - Commence directement par le titre, sans phrase d'introduction.`
 
     } else if (type === 'controle') {
