@@ -1,6 +1,7 @@
 'use client'
 
 import Markdown from './Markdown'
+import { useTranslations } from 'next-intl'
 
 export interface CorrectionElement {
   attendu?: string
@@ -47,6 +48,7 @@ const fmt = (v: string | number | undefined): string => {
 }
 
 export default function CorrectionResultView({ result, saved }: { result: CorrectionResult; saved?: boolean }) {
+  const t = useTranslations('Correction')
   const totalObtained = result.questions.reduce((s, q) => s + num(q.points_obtenus), 0)
   const totalMax = result.questions.reduce((s, q) => s + num(q.points_max), 0)
   const ratio = totalMax > 0 ? totalObtained / totalMax : null
@@ -115,7 +117,7 @@ export default function CorrectionResultView({ result, saved }: { result: Correc
 
                 {q.reponse_eleve && (
                   <div className="bg-slate-50 rounded-lg px-3 py-2 ml-8">
-                    <span className="text-xs text-slate-400 font-medium">Ta réponse : </span>
+                    <span className="text-xs text-slate-400 font-medium">{t('ta_reponse')} : </span>
                     <span className="text-sm text-slate-700"><Markdown content={q.reponse_eleve} inline /></span>
                   </div>
                 )}

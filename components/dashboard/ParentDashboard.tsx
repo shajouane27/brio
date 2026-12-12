@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 interface Child {
   id: string
@@ -17,6 +18,8 @@ interface ParentDashboardProps {
 }
 
 export default function ParentDashboard({ children }: ParentDashboardProps) {
+  const t = useTranslations('Parent')
+  const tCommon = useTranslations('Common')
   const [code, setCode] = useState('')
   const [linking, setLinking] = useState(false)
   const [linkError, setLinkError] = useState('')
@@ -37,10 +40,10 @@ export default function ParentDashboard({ children }: ParentDashboardProps) {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
-      setLinkSuccess(`✓ ${data.child.prenom} (${data.child.niveau}) lié avec succès ! Rechargez la page.`)
+      setLinkSuccess(`✓ ${t('lie_succes', { prenom: data.child.prenom, niveau: data.child.niveau })}`)
       setCode('')
     } catch (e) {
-      setLinkError(e instanceof Error ? e.message : 'Erreur inconnue')
+      setLinkError(e instanceof Error ? e.message : tCommon('erreur_inconnue'))
     } finally {
       setLinking(false)
     }
@@ -51,13 +54,13 @@ export default function ParentDashboard({ children }: ParentDashboardProps) {
       {/* Children list */}
       <div>
         <h2 className="font-bold text-slate-900 text-lg mb-3 flex items-center gap-2">
-          <span>👨‍👩‍👧</span> Mes enfants
+          <span>👨‍👩‍👧</span> {t('mes_enfants')}
         </h2>
         {children.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
             <div className="mx-auto w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl mb-3">👶</div>
-            <p className="text-slate-600 text-sm font-medium">Aucun enfant lié pour l&apos;instant.</p>
-            <p className="text-slate-400 text-xs mt-1">Saisissez le code généré par votre enfant ci-dessous.</p>
+            <p className="text-slate-600 text-sm font-medium">{t('aucun_enfant')}</p>
+            <p className="text-slate-400 text-xs mt-1">{t('aucun_enfant_desc')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -80,7 +83,7 @@ export default function ParentDashboard({ children }: ParentDashboardProps) {
                 </div>
                 <div className="flex items-center justify-between text-sm pt-3 border-t border-slate-100">
                   <span className="text-slate-500">
-                    {child.controles_count} contrôle{child.controles_count !== 1 ? 's' : ''}
+                    {t('controles', { count: child.controles_count })}
                   </span>
                   {child.derniere_note && (
                     <span className="text-slate-700 font-semibold bg-slate-100 px-2 py-0.5 rounded-lg text-xs">
@@ -98,10 +101,10 @@ export default function ParentDashboard({ children }: ParentDashboardProps) {
       <div className="bg-gradient-to-br from-brand-50 to-white rounded-2xl border border-brand-100 p-6">
         <h3 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-100 text-brand-700">🔗</span>
-          Ajouter un enfant
+          {t('ajouter_enfant')}
         </h3>
         <p className="text-sm text-slate-500 mb-4">
-          Demandez à votre enfant de générer un code dans ses paramètres, puis saisissez-le ici.
+          {t('ajouter_desc')}
         </p>
         <form onSubmit={handleLink} className="flex gap-2">
           <input
@@ -118,7 +121,7 @@ export default function ParentDashboard({ children }: ParentDashboardProps) {
             disabled={code.length !== 6 || linking}
             className="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-bold transition-colors shadow-sm"
           >
-            {linking ? '…' : 'Lier'}
+            {linking ? '…' : t('lier')}
           </button>
         </form>
         {linkError && <p className="text-rose-600 text-sm font-medium mt-2">{linkError}</p>}

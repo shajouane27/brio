@@ -115,7 +115,7 @@ export default function ExercicesPlayer({ exercices, onRegenerate }: Props) {
                 {(!isCorrect || !isGradable) && (
                   <>
                     <div className="bg-emerald-50 rounded-lg px-3 py-2 text-sm">
-                      <span className="text-emerald-600 font-semibold">Bonne réponse : </span>
+                      <span className="text-emerald-600 font-semibold">{t('bonne_reponse_label')} : </span>
                       <span className="text-emerald-800">{ex.reponse}</span>
                     </div>
                     {ex.explication && (

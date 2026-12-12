@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 
 export interface CountryOption {
   id: string
@@ -17,6 +18,7 @@ interface CountrySelectorProps {
 }
 
 export default function CountrySelector({ countries, value, onChange, disabled }: CountrySelectorProps) {
+  const t = useTranslations('Common')
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
@@ -89,7 +91,7 @@ export default function CountrySelector({ countries, value, onChange, disabled }
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Rechercher un pays…"
+                placeholder={t('rechercher_pays')}
                 className="flex-1 bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
               />
               {query && (
@@ -105,7 +107,7 @@ export default function CountrySelector({ countries, value, onChange, disabled }
           {/* Liste */}
           <ul className="max-h-52 overflow-y-auto py-1">
             {filtered.length === 0 ? (
-              <li className="px-4 py-3 text-sm text-slate-400 text-center">Aucun résultat</li>
+              <li className="px-4 py-3 text-sm text-slate-400 text-center">{t('aucun_resultat')}</li>
             ) : (
               filtered.map((c) => {
                 const isSelected = c.id === value

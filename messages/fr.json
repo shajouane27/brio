@@ -7,7 +7,9 @@
     "annuler": "Annuler",
     "generation": "Génération…",
     "erreur_inconnue": "Erreur inconnue",
-    "niveau": "Niveau"
+    "niveau": "Niveau",
+    "rechercher_pays": "Rechercher un pays…",
+    "aucun_resultat": "Aucun résultat"
   },
   "Nav": {
     "accueil": "Accueil",
@@ -174,7 +176,18 @@
     "timer_masquer": "Masquer le minuteur",
     "timer_afficher": "Afficher le minuteur",
     "timer_fini": "Le temps est écoulé. Tu peux relire ta copie tranquillement, puis la rendre.",
-    "telecharger_controle_pdf": "Télécharger le contrôle en PDF"
+    "telecharger_controle_pdf": "Télécharger le contrôle en PDF",
+    "filler_impossible": "Impossible de découper ce contrôle en questions automatiquement. Utilise plutôt la correction par photo.",
+    "filler_retour": "Retour au contrôle",
+    "filler_remplir": "Remplir le contrôle",
+    "filler_question": "Question {index} / {total}",
+    "filler_select_hint": "Tape sur les bons mots pour les sélectionner :",
+    "filler_placeholder": "Écris ta réponse ici…",
+    "filler_precedent": "Précédent",
+    "filler_suivante": "Question suivante",
+    "filler_correction": "Correction en cours…",
+    "filler_soumettre": "Soumettre ma copie",
+    "filler_correcting": "Claude corrige ta copie… 15–30 secondes."
   },
   "Correction": {
     "titre": "Corriger ma copie",
@@ -190,7 +203,8 @@
     "detail": "Détail par question",
     "sauvegarde": "✓ Sauvegardé dans tes résultats",
     "erreur_image": "Ce fichier n'est pas une image. Formats acceptés : JPG, PNG, WEBP, HEIC.",
-    "erreur_traitement": "Erreur lors du traitement de la photo."
+    "erreur_traitement": "Erreur lors du traitement de la photo.",
+    "ta_reponse": "Ta réponse"
   },
   "Exercices": {
     "bonnes_reponses": "bonnes réponses aux questions auto-corrigées",
@@ -206,7 +220,8 @@
     "regen_titre": "Continuer à réviser ce cours",
     "nouveau_controle": "🔄 Nouveau contrôle sur ce cours",
     "nouveaux_exercices": "✏️ Nouveaux exercices sur ce cours",
-    "difficulte": "Bravo ! La difficulté augmente un peu 💪"
+    "difficulte": "Bravo ! La difficulté augmente un peu 💪",
+    "bonne_reponse_label": "Bonne réponse"
   },
   "Dictee": {
     "titre": "Mode dictée",
@@ -316,5 +331,15 @@
     "recherche": "Rechercher par nom ou email…",
     "filtre_tous": "Tous",
     "badge_admin": "Admin"
+  },
+  "Parent": {
+    "mes_enfants": "Mes enfants",
+    "aucun_enfant": "Aucun enfant lié pour l'instant.",
+    "aucun_enfant_desc": "Saisissez le code généré par votre enfant ci-dessous.",
+    "lie_succes": "{prenom} ({niveau}) lié avec succès ! Rechargez la page.",
+    "controles": "{count, plural, one {# contrôle} other {# contrôles}}",
+    "ajouter_enfant": "Ajouter un enfant",
+    "ajouter_desc": "Demandez à votre enfant de générer un code dans ses paramètres, puis saisissez-le ici.",
+    "lier": "Lier"
   }
 }

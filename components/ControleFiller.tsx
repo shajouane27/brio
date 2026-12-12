@@ -145,6 +145,7 @@ function Spinner() {
 
 export default function ControleFiller({ controleContent, notation, niveau, duree, onClose, onSaved, onRegenerate }: Props) {
   const tErrors = useTranslations('Errors')
+  const t = useTranslations('Controle')
   const questions = useMemo(() => parseQuestions(controleContent), [controleContent])
   const [index, setIndex] = useState(0)
   const [texts, setTexts] = useState<Record<number, string>>({})
@@ -198,9 +199,9 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
     return (
       <div className="mt-6 space-y-4">
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-sm text-amber-800">
-          Impossible de découper ce contrôle en questions automatiquement. Utilise plutôt la correction par photo.
+          {t('filler_impossible')}
         </div>
-        <button onClick={onClose} className="w-full py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors text-sm">← Retour au contrôle</button>
+        <button onClick={onClose} className="w-full py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors text-sm">← {t('filler_retour')}</button>
       </div>
     )
   }
@@ -212,7 +213,7 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
     return (
       <div className="mt-6 space-y-4">
         <CorrectionResultView result={result} saved={saved} />
-        <button onClick={onClose} className="w-full py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors text-sm">Retour au contrôle</button>
+        <button onClick={onClose} className="w-full py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-colors text-sm">{t('filler_retour')}</button>
         {onRegenerate && <RegenButtons onRegenerate={onRegenerate} harder={harder} />}
       </div>
     )
@@ -231,8 +232,8 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
         <button onClick={onClose} className="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-lg shrink-0">←</button>
         <div className="flex-1">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-sm font-bold text-slate-900">Remplir le contrôle</span>
-            <span className="text-xs font-semibold text-slate-400">Question {index + 1} / {total}</span>
+            <span className="text-sm font-bold text-slate-900">{t('filler_remplir')}</span>
+            <span className="text-xs font-semibold text-slate-400">{t('filler_question', { index: index + 1, total })}</span>
           </div>
           <div className="flex items-center gap-1">
             {questions.map((_, i) => (
@@ -282,7 +283,7 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
           </div>
         ) : q.kind === 'select' ? (
           <div className="mt-3">
-            <p className="text-xs text-slate-400 mb-2">Tape sur les bons mots pour les sélectionner :</p>
+            <p className="text-xs text-slate-400 mb-2">{t('filler_select_hint')}</p>
             <div className="flex flex-wrap gap-2">
               {q.words.map((w) => {
                 const sel = (chosen[index] ?? []).includes(w)
@@ -303,7 +304,7 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
             value={texts[index] ?? ''}
             onChange={(e) => setTexts((t) => ({ ...t, [index]: e.target.value }))}
             rows={5}
-            placeholder="Écris ta réponse ici…"
+            placeholder={t('filler_placeholder')}
             className="w-full mt-3 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm text-slate-800"
           />
         )}
@@ -313,17 +314,17 @@ export default function ControleFiller({ controleContent, notation, niveau, dure
 
       {/* Navigation */}
       <div className="flex gap-3">
-        <button onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0 || phase === 'correcting'} className="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 disabled:opacity-40 transition-colors text-sm">← Précédent</button>
+        <button onClick={() => setIndex((i) => Math.max(0, i - 1))} disabled={index === 0 || phase === 'correcting'} className="px-4 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 disabled:opacity-40 transition-colors text-sm">← {t('filler_precedent')}</button>
         {isLast ? (
           <button onClick={submit} disabled={phase === 'correcting'} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 hover:from-accent-600 hover:to-accent-700 text-white font-bold shadow-sm transition-all text-sm disabled:opacity-60">
-            {phase === 'correcting' ? <><Spinner /> Correction en cours…</> : '✓ Soumettre ma copie'}
+            {phase === 'correcting' ? <><Spinner /> {t('filler_correction')}</> : `✓ ${t('filler_soumettre')}`}
           </button>
         ) : (
-          <button onClick={() => setIndex((i) => Math.min(total - 1, i + 1))} className="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors text-sm">Question suivante →</button>
+          <button onClick={() => setIndex((i) => Math.min(total - 1, i + 1))} className="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors text-sm">{t('filler_suivante')} →</button>
         )}
       </div>
 
-      {phase === 'correcting' && <p className="text-center text-sm text-slate-500 animate-pulse">Claude corrige ta copie… 15–30 secondes.</p>}
+      {phase === 'correcting' && <p className="text-center text-sm text-slate-500 animate-pulse">{t('filler_correcting')}</p>}
     </div>
   )
 }

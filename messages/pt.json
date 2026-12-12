@@ -7,7 +7,9 @@
     "annuler": "Cancelar",
     "generation": "A gerar…",
     "erreur_inconnue": "Erro desconhecido",
-    "niveau": "Nível"
+    "niveau": "Nível",
+    "rechercher_pays": "Procurar um país…",
+    "aucun_resultat": "Nenhum resultado"
   },
   "Nav": {
     "accueil": "Início",
@@ -174,7 +176,18 @@
     "timer_masquer": "Ocultar o temporizador",
     "timer_afficher": "Mostrar o temporizador",
     "timer_fini": "O tempo acabou. Podes rever a tua cópia tranquilamente e depois entregá-la.",
-    "telecharger_controle_pdf": "Descarregar o teste em PDF"
+    "telecharger_controle_pdf": "Descarregar o teste em PDF",
+    "filler_impossible": "Não foi possível dividir este teste em perguntas automaticamente. Usa antes a correção por foto.",
+    "filler_retour": "Voltar ao teste",
+    "filler_remplir": "Preencher o teste",
+    "filler_question": "Pergunta {index} / {total}",
+    "filler_select_hint": "Toca nas palavras certas para as selecionar:",
+    "filler_placeholder": "Escreve aqui a tua resposta…",
+    "filler_precedent": "Anterior",
+    "filler_suivante": "Próxima pergunta",
+    "filler_correction": "Correção em curso…",
+    "filler_soumettre": "Entregar a minha prova",
+    "filler_correcting": "O Claude está a corrigir a tua prova… 15–30 segundos."
   },
   "Correction": {
     "titre": "Corrigir a minha cópia",
@@ -190,7 +203,8 @@
     "detail": "Detalhe por questão",
     "sauvegarde": "✓ Guardado nos teus resultados",
     "erreur_image": "Este ficheiro não é uma imagem. Formatos aceites: JPG, PNG, WEBP, HEIC.",
-    "erreur_traitement": "Erro ao tratar a fotografia."
+    "erreur_traitement": "Erro ao tratar a fotografia.",
+    "ta_reponse": "A tua resposta"
   },
   "Exercices": {
     "bonnes_reponses": "respostas corretas nas perguntas auto-corrigidas",
@@ -206,7 +220,8 @@
     "regen_titre": "Continuar a rever esta aula",
     "nouveau_controle": "🔄 Novo teste sobre esta aula",
     "nouveaux_exercices": "✏️ Novos exercícios sobre esta aula",
-    "difficulte": "Parabéns! A dificuldade aumenta um pouco 💪"
+    "difficulte": "Parabéns! A dificuldade aumenta um pouco 💪",
+    "bonne_reponse_label": "Resposta correta"
   },
   "Dictee": {
     "titre": "Modo ditado",
@@ -316,5 +331,15 @@
     "recherche": "Procurar por nome ou email…",
     "filtre_tous": "Todos",
     "badge_admin": "Admin"
+  },
+  "Parent": {
+    "mes_enfants": "Os meus educandos",
+    "aucun_enfant": "Ainda não há nenhum educando associado.",
+    "aucun_enfant_desc": "Introduza o código gerado pelo seu educando abaixo.",
+    "lie_succes": "{prenom} ({niveau}) associado com sucesso! Recarregue a página.",
+    "controles": "{count, plural, one {# teste} other {# testes}}",
+    "ajouter_enfant": "Adicionar um educando",
+    "ajouter_desc": "Peça ao seu educando para gerar um código nas definições e introduza-o aqui.",
+    "lier": "Associar"
   }
 }

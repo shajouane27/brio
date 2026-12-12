@@ -320,7 +320,7 @@ export default function CorrectionPanel({ controleContent, notation, niveau, dur
 
                     {q.reponse_eleve && (
                       <div className="bg-slate-50 rounded-lg px-3 py-2 ml-8">
-                        <span className="text-xs text-slate-400 font-medium">Ta réponse : </span>
+                        <span className="text-xs text-slate-400 font-medium">{t('ta_reponse')} : </span>
                         <span className="text-sm text-slate-700"><Markdown content={q.reponse_eleve} inline /></span>
                       </div>
                     )}
