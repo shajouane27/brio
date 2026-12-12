@@ -248,7 +248,16 @@
     "enfant_niveau_ok": "✓ Niveau de {prenom} mis à jour.",
     "enfant_pays_titre": "🌍 Pays de {prenom}",
     "enfant_pays_desc": "Modifier le pays (détermine la langue et le format des contrôles)",
-    "enfant_pays_ok": "✓ Pays de {prenom} mis à jour."
+    "enfant_pays_ok": "✓ Pays de {prenom} mis à jour.",
+    "link_titre": "Lier mon compte à un parent",
+    "link_desc": "Génère un code à usage unique valable 1 heure. Donne-le à ton parent pour qu'il accède à tes résultats.",
+    "link_generer": "Générer un code de liaison",
+    "link_generation": "Génération…",
+    "link_ton_code": "Ton code",
+    "link_valable": "Valable 1 heure · Usage unique",
+    "link_copier": "Copier le code",
+    "link_copie": "✓ Copié !",
+    "link_nouveau": "Nouveau code"
   },
   "Errors": {
     "server_timeout": "Réponse serveur invalide ({status}) — le serveur a mis trop de temps à répondre.",

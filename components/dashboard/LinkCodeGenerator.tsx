@@ -1,8 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 export default function LinkCodeGenerator() {
+  const t = useTranslations('Settings')
   const [code, setCode] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -29,9 +31,9 @@ export default function LinkCodeGenerator() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
       <div>
-        <h3 className="font-semibold text-slate-900">🔗 Lier mon compte à un parent</h3>
+        <h3 className="font-semibold text-slate-900">🔗 {t('link_titre')}</h3>
         <p className="text-sm text-slate-500 mt-1">
-          Génère un code à usage unique valable 1 heure. Donne-le à ton parent pour qu'il accède à tes résultats.
+          {t('link_desc')}
         </p>
       </div>
 
@@ -41,27 +43,27 @@ export default function LinkCodeGenerator() {
           disabled={loading}
           className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold transition-colors"
         >
-          {loading ? 'Génération…' : 'Générer un code de liaison'}
+          {loading ? t('link_generation') : t('link_generer')}
         </button>
       ) : (
         <div className="space-y-3">
           <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-center">
-            <p className="text-xs text-indigo-500 mb-2 font-medium uppercase tracking-wider">Ton code</p>
+            <p className="text-xs text-indigo-500 mb-2 font-medium uppercase tracking-wider">{t('link_ton_code')}</p>
             <p className="text-4xl font-bold text-indigo-700 tracking-[0.3em]">{code}</p>
-            <p className="text-xs text-indigo-400 mt-2">Valable 1 heure · Usage unique</p>
+            <p className="text-xs text-indigo-400 mt-2">{t('link_valable')}</p>
           </div>
           <div className="flex gap-2">
             <button
               onClick={copy}
               className="flex-1 py-2.5 rounded-xl border border-indigo-200 text-indigo-600 font-medium hover:bg-indigo-50 transition-colors text-sm"
             >
-              {copied ? '✓ Copié !' : 'Copier le code'}
+              {copied ? t('link_copie') : t('link_copier')}
             </button>
             <button
               onClick={() => { setCode(null) }}
               className="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-500 font-medium hover:bg-slate-50 transition-colors text-sm"
             >
-              Nouveau code
+              {t('link_nouveau')}
             </button>
           </div>
         </div>

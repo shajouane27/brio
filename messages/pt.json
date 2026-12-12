@@ -248,7 +248,16 @@
     "enfant_niveau_ok": "✓ Nível de {prenom} atualizado.",
     "enfant_pays_titre": "🌍 País de {prenom}",
     "enfant_pays_desc": "Modificar o país (determina o idioma e o formato dos testes)",
-    "enfant_pays_ok": "✓ País de {prenom} atualizado."
+    "enfant_pays_ok": "✓ País de {prenom} atualizado.",
+    "link_titre": "Associar a minha conta a um encarregado",
+    "link_desc": "Gera um código de uso único válido por 1 hora. Dá-o ao teu encarregado de educação para que aceda aos teus resultados.",
+    "link_generer": "Gerar um código de associação",
+    "link_generation": "A gerar…",
+    "link_ton_code": "O teu código",
+    "link_valable": "Válido 1 hora · Uso único",
+    "link_copier": "Copiar o código",
+    "link_copie": "✓ Copiado!",
+    "link_nouveau": "Novo código"
   },
   "Errors": {
     "server_timeout": "Resposta do servidor inválida ({status}) — o servidor demorou demasiado tempo a responder.",
