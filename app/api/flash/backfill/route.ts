@@ -30,11 +30,15 @@ export async function GET() {
     .select('id, contenu, niveau')
     .eq('user_id', user.id)
 
-  // Cours qui ont déjà des questions
+  // Cours qui ont déjà des questions DANS LA LANGUE COURANTE.
+  // (un cours avec seulement des cartes d'une autre langue est régénéré,
+  //  pour qu'un utilisateur PT obtienne des questions PT même si le cours
+  //  avait d'anciennes cartes FR — celles-ci restent, mais filtrées du feed)
   const { data: existing } = await supabase
     .from('flash_cards')
     .select('cours_id')
     .eq('user_id', user.id)
+    .eq('langue', langue)
 
   const withCards = new Set((existing ?? []).map((e) => e.cours_id))
   const missing = (cours ?? []).filter((c) => !withCards.has(c.id))
