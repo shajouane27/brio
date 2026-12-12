@@ -12,12 +12,16 @@ export default getRequestConfig(async () => {
   const cookieStore = await cookies()
   const headerStore = await headers()
 
-  // Priorité 1 : cookie brio_lang (visites suivantes, utilisateur connecté)
-  // Priorité 2 : header x-brio-lang posé par le middleware (première visite — détection geo/Accept-Language)
+  // Priorité 1 : header x-brio-lang posé par le middleware. Il n'est présent QUE
+  //   lorsque le middleware vient de (re)calculer la langue autoritaire pour CETTE
+  //   requête (première visite, ou réconciliation d'un cookie périmé pour un
+  //   utilisateur connecté). Il prime donc sur le cookie, qui peut être « collé »
+  //   sur une ancienne valeur — sinon le premier rendu resterait dans la mauvaise langue.
+  // Priorité 2 : cookie brio_lang (visites suivantes, quand le middleware ne pose pas le header)
   // Priorité 3 : 'fr' par défaut
   const raw =
-    cookieStore.get('brio_lang')?.value ??
     headerStore.get('x-brio-lang') ??
+    cookieStore.get('brio_lang')?.value ??
     undefined
   const locale: Locale = isLocale(raw) ? raw : 'fr'
 

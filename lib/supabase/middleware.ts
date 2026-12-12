@@ -88,8 +88,23 @@ export async function updateSession(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
 
   if (user) {
-    // Connecté : langue depuis le profil
-    const pays: string = user.user_metadata?.pays ?? 'fr-FR'
+    // Connecté : langue depuis le profil.
+    // IMPORTANT : la source autoritaire est la table `profiles` (comme /api/generate),
+    // PAS user_metadata qui peut être périmé sur les comptes anciens (créés avant
+    // la synchro métadonnées). On lit profiles.pays, avec fallback sur les
+    // métadonnées puis 'fr-FR'. On reconcilie le cookie à CHAQUE requête pour
+    // éviter qu'un cookie brio_lang « collé » sur une mauvaise valeur persiste.
+    let pays: string = user.user_metadata?.pays ?? 'fr-FR'
+    try {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('pays')
+        .eq('id', user.id)
+        .single()
+      if (profile?.pays) pays = profile.pays
+    } catch {
+      // En cas d'échec de la requête, on garde le fallback métadonnées.
+    }
     const lang: 'fr' | 'pt' = pays === 'pt-PT' ? 'pt' : 'fr'
     const current = request.cookies.get('brio_lang')?.value
     if (current !== lang) {
