@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { NIVEAUX } from '@/lib/niveaux'
+import { normalizeNiveau } from '@/lib/niveaux'
 
 /**
  * PATCH /api/update-niveau
@@ -19,8 +19,11 @@ export async function PATCH(request: NextRequest) {
   const body = await request.json()
   const { niveau, childId } = body as { niveau: string; childId?: string }
 
-  // Valider le niveau
-  if (!NIVEAUX.includes(niveau as typeof NIVEAUX[number])) {
+  // Valider + normaliser le niveau : on accepte la saisie en français OU en
+  // portugais (le <select> PT soumet « 3º ano »), et on stocke toujours la
+  // valeur canonique française.
+  const canonical = normalizeNiveau(niveau)
+  if (!canonical) {
     return NextResponse.json({ error: 'Niveau invalide' }, { status: 400 })
   }
 
@@ -42,7 +45,7 @@ export async function PATCH(request: NextRequest) {
 
   const { error } = await supabase
     .from('profiles')
-    .update({ niveau, updated_at: new Date().toISOString() })
+    .update({ niveau: canonical, updated_at: new Date().toISOString() })
     .eq('id', targetId)
 
   if (error) {
@@ -50,5 +53,5 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: 'Erreur lors de la mise à jour' }, { status: 500 })
   }
 
-  return NextResponse.json({ ok: true, niveau })
+  return NextResponse.json({ ok: true, niveau: canonical })
 }

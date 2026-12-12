@@ -30,3 +30,19 @@ export function displayNiveau(niveau: string, pays: string): string {
   if (pays === 'pt-PT') return FR_TO_PT[niveau] ?? niveau
   return niveau
 }
+
+/** Mapping inverse : niveau portugais → français canonique */
+const PT_TO_FR: Record<string, string> = Object.fromEntries(
+  Object.entries(FR_TO_PT).map(([fr, pt]) => [pt, fr])
+)
+
+/**
+ * Normalise un niveau (saisi en FR ou en PT) vers sa valeur canonique française,
+ * qui est la forme stockée en base. Renvoie null si le niveau n'est reconnu
+ * dans aucune des deux langues.
+ */
+export function normalizeNiveau(niveau: string): Niveau | null {
+  if (NIVEAUX.includes(niveau as Niveau)) return niveau as Niveau
+  const fr = PT_TO_FR[niveau]
+  return fr ? (fr as Niveau) : null
+}
