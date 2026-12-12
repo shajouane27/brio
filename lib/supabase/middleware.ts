@@ -87,6 +87,10 @@ export async function updateSession(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
+  // État d'accès (beta sur invitation) — rempli depuis profiles pour un user connecté.
+  let accessStatus: string = 'active'
+  let isAdmin = false
+
   if (user) {
     // Connecté : langue depuis le profil.
     // IMPORTANT : la source autoritaire est la table `profiles` (comme /api/generate),
@@ -94,14 +98,17 @@ export async function updateSession(request: NextRequest) {
     // la synchro métadonnées). On lit profiles.pays, avec fallback sur les
     // métadonnées puis 'fr-FR'. On reconcilie le cookie à CHAQUE requête pour
     // éviter qu'un cookie brio_lang « collé » sur une mauvaise valeur persiste.
+    // On récupère aussi access_status + is_admin dans la MÊME requête (coût nul).
     let pays: string = user.user_metadata?.pays ?? 'fr-FR'
     try {
       const { data: profile } = await supabase
         .from('profiles')
-        .select('pays')
+        .select('pays, access_status, is_admin')
         .eq('id', user.id)
         .single()
       if (profile?.pays) pays = profile.pays
+      if (profile?.access_status) accessStatus = profile.access_status
+      isAdmin = profile?.is_admin === true
     } catch {
       // En cas d'échec de la requête, on garde le fallback métadonnées.
     }
@@ -125,17 +132,45 @@ export async function updateSession(request: NextRequest) {
     supabaseResponse.cookies.set('brio_lang', detectedLang, LANG_COOKIE)
   }
 
-  const isAuthPage = request.nextUrl.pathname.startsWith('/auth')
+  const { pathname } = request.nextUrl
+  const isAuthPage = pathname.startsWith('/auth')
+  const isPendingPage = pathname.startsWith('/en-attente')
+  const isAdminPage = pathname.startsWith('/admin')
   const isProtected = ['/dashboard', '/upload', '/parametres', '/exercices', '/controle', '/cours'].some(
-    (p) => request.nextUrl.pathname.startsWith(p)
+    (p) => pathname.startsWith(p)
   )
 
-  if (!user && isProtected) {
-    return NextResponse.redirect(new URL('/auth/login', request.url))
+  // Redirige tout en conservant le cookie de langue déjà posé sur supabaseResponse.
+  const redirectTo = (to: string) => {
+    const res = NextResponse.redirect(new URL(to, request.url))
+    supabaseResponse.cookies.getAll().forEach(({ name, value, ...opts }) => {
+      res.cookies.set(name, value, opts as Parameters<typeof res.cookies.set>[2])
+    })
+    return res
+  }
+
+  if (!user && (isProtected || isAdminPage)) {
+    return redirectTo('/auth/login')
+  }
+
+  // Gate beta : un compte non actif (pending/blocked) n'accède pas à l'app.
+  // Les admins passent toujours. L'écran /en-attente reste accessible.
+  if (user && !isAdmin && accessStatus !== 'active' && (isProtected || isAdminPage)) {
+    return redirectTo('/en-attente')
+  }
+
+  // Un compte actif (ou admin) n'a rien à faire sur l'écran d'attente.
+  if (user && (isAdmin || accessStatus === 'active') && isPendingPage) {
+    return redirectTo('/dashboard')
+  }
+
+  // Seuls les admins accèdent au dashboard admin.
+  if (user && isAdminPage && !isAdmin) {
+    return redirectTo('/dashboard')
   }
 
   if (user && isAuthPage) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+    return redirectTo('/dashboard')
   }
 
   return supabaseResponse

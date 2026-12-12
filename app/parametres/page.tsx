@@ -29,7 +29,7 @@ export default async function ParametresPage() {
 
   return (
     <div className="min-h-screen">
-      <Navbar prenom={prenom} profileType={profileType} pays={pays} />
+      <Navbar prenom={prenom} profileType={profileType} pays={pays} isAdmin={(profile as { is_admin?: boolean } | null)?.is_admin === true} />
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-6">
         <div className="flex items-center gap-3">
           <Link href="/dashboard" className="text-slate-400 hover:text-slate-600 transition-colors">←</Link>

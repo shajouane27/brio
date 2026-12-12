@@ -11,9 +11,10 @@ interface NavbarProps {
   prenom?: string
   profileType?: string
   pays?: string
+  isAdmin?: boolean
 }
 
-export default function Navbar({ prenom, profileType, pays }: NavbarProps) {
+export default function Navbar({ prenom, profileType, pays, isAdmin }: NavbarProps) {
   const router = useRouter()
   const supabase = createClient()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -100,6 +101,9 @@ export default function Navbar({ prenom, profileType, pays }: NavbarProps) {
                     <MenuItem href="/cours" icon="📚" label={tNav('mes_cours')} onClick={() => setMenuOpen(false)} />
                     <MenuItem href="/parametres" icon="⚙️" label={tNav('parametres')} onClick={() => setMenuOpen(false)} />
                   </>
+                )}
+                {isAdmin && (
+                  <MenuItem href="/admin" icon="🛡️" label={tNav('admin')} onClick={() => setMenuOpen(false)} />
                 )}
               </div>
 

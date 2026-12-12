@@ -14,7 +14,7 @@ export default async function CoursPage() {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('prenom, profile_type, pays')
+    .select('prenom, profile_type, pays, is_admin')
     .eq('id', user.id)
     .single()
 
@@ -31,7 +31,7 @@ export default async function CoursPage() {
 
   return (
     <div className="min-h-screen">
-      <Navbar prenom={prenom} profileType={profileType} pays={pays} />
+      <Navbar prenom={prenom} profileType={profileType} pays={pays} isAdmin={(profile as { is_admin?: boolean } | null)?.is_admin === true} />
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">

@@ -76,7 +76,7 @@ export default async function DashboardPage() {
 
     return (
       <div className="min-h-screen">
-        <Navbar prenom={prenom} profileType={profileType} pays={pays} />
+        <Navbar prenom={prenom} profileType={profileType} pays={pays} isAdmin={(profile as { is_admin?: boolean } | null)?.is_admin === true} />
         <main className="max-w-5xl mx-auto px-4 py-8 space-y-8">
           {/* Hero parent */}
           <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-600 to-brand-800 p-7 sm:p-9 text-white shadow-lg shadow-brand-600/20 animate-fade-in-up">
@@ -130,7 +130,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="min-h-screen">
-      <Navbar prenom={prenom} profileType={profileType} pays={pays} />
+      <Navbar prenom={prenom} profileType={profileType} pays={pays} isAdmin={(profile as { is_admin?: boolean } | null)?.is_admin === true} />
       <main className="max-w-5xl mx-auto px-4 py-8 space-y-8">
         {/* ── Hero : accueil + CTA principal ──────────────────────────────── */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-indigo-600 to-indigo-500 p-7 sm:p-9 text-white shadow-lg shadow-indigo-600/20 animate-fade-in-up">

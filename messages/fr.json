@@ -16,7 +16,8 @@
     "parametres": "Paramètres",
     "deconnexion": "Déconnexion",
     "espace_parent": "Espace parent",
-    "compte_eleve": "Compte élève"
+    "compte_eleve": "Compte élève",
+    "admin": "Administration"
   },
   "Auth": {
     "sous_titre": "Prépare tes examens avec l'IA",
@@ -270,5 +271,41 @@
     "nouveaux_exercices": "Nouveaux exercices",
     "supprimer_confirm": "Supprimer ce cours de ta bibliothèque ?",
     "supprimer_erreur": "Impossible de supprimer ce cours. Réessaie."
+  },
+  "Pending": {
+    "titre": "Compte en attente de validation",
+    "message": "Merci de ton inscription ! Ton compte est en cours de validation. Tu recevras l'accès très bientôt.",
+    "sous_message": "Brio est actuellement en version beta sur invitation. Reviens un peu plus tard — ton accès sera activé rapidement.",
+    "deconnexion": "Se déconnecter"
+  },
+  "Admin": {
+    "titre": "Administration",
+    "sous_titre": "Gère les inscriptions et les accès à Brio.",
+    "stat_total": "Inscrits",
+    "stat_actifs": "Actifs",
+    "stat_attente": "En attente",
+    "stat_bloques": "Suspendus",
+    "stat_7j": "Inscrits (7 j)",
+    "col_utilisateur": "Utilisateur",
+    "col_email": "Email",
+    "col_type": "Type",
+    "col_niveau": "Niveau",
+    "col_pays": "Pays",
+    "col_inscription": "Inscription",
+    "col_statut": "Statut",
+    "col_actions": "Actions",
+    "statut_active": "Actif",
+    "statut_pending": "En attente",
+    "statut_blocked": "Suspendu",
+    "action_activer": "Activer",
+    "action_suspendre": "Suspendre",
+    "action_reactiver": "Réactiver",
+    "type_eleve": "Élève",
+    "type_parent": "Parent",
+    "aucun": "Aucun inscrit pour l'instant.",
+    "erreur": "Action impossible. Réessaie.",
+    "recherche": "Rechercher par nom ou email…",
+    "filtre_tous": "Tous",
+    "badge_admin": "Admin"
   }
 }
