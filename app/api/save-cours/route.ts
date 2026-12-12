@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { detectMatiere } from '@/lib/matiere'
 import { CLAUDE_MODEL } from '@/lib/model'
 import { generateFlashCards } from '@/lib/flash'
+import { langFromPays } from '@/lib/i18n'
 
 export const maxDuration = 60
 export const runtime = 'nodejs'
@@ -41,6 +42,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Contenu manquant' }, { status: 400 })
     }
 
+    // Pays du profil (source autoritaire) → langue des questions flash.
+    // BUG corrigé : auparavant generateFlashCards était appelé sans pays,
+    // donc les flash étaient TOUJOURS générées en français.
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('pays')
+      .eq('id', user.id)
+      .single()
+    const pays: string = profile?.pays ?? 'fr-FR'
+    const langue = langFromPays(pays)
+
     const matiere = detectMatiere(contenu)
     const titre = await detectTitre(contenu)
 
@@ -55,18 +67,25 @@ export async function POST(request: NextRequest) {
     if (error) throw error
 
     // Génère 10 questions flash et les rattache au cours (best-effort)
-    const cards = await generateFlashCards(contenu, niveau ?? '')
+    const cards = await generateFlashCards(contenu, niveau ?? '', pays)
     if (cards.length) {
-      await supabase.from('flash_cards').insert(
-        cards.map((c) => ({
-          user_id: user.id,
-          cours_id: data.id,
-          type: c.type,
-          question: c.question,
-          options: c.options,
-          reponse: c.reponse,
-        }))
-      )
+      // Best-effort isolé : un échec d'insertion (ex. colonne langue absente
+      // avant migration) ne doit PAS faire échouer la sauvegarde du cours.
+      try {
+        await supabase.from('flash_cards').insert(
+          cards.map((c) => ({
+            user_id: user.id,
+            cours_id: data.id,
+            type: c.type,
+            question: c.question,
+            options: c.options,
+            reponse: c.reponse,
+            langue,
+          }))
+        )
+      } catch (e) {
+        console.error('flash_cards insert error (non bloquant):', e)
+      }
     }
 
     return NextResponse.json({ id: data.id, titre, matiere, flashCount: cards.length })

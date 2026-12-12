@@ -106,12 +106,20 @@ export default async function DashboardPage() {
   // ── Questions flash du jour (les 5 moins récemment vues) ───────────────────
   const { data: flashRows } = await supabase
     .from('flash_cards')
-    .select('id, type, question, options, reponse')
+    .select('*')
     .eq('user_id', user.id)
     .order('derniere_vue', { ascending: true, nullsFirst: true })
     .order('niveau_maitrise', { ascending: true })
-    .limit(5)
-  const flashCards = (flashRows ?? []) as FlashCard[]
+    .limit(40)
+  // Filtre par langue courante pour éviter le mélange FR/PT dans le feed.
+  // Gracieux : si la colonne `langue` n'existe pas encore (avant migration),
+  // aucun row n'a le champ → on ne filtre pas (comportement inchangé).
+  const flashRaw = (flashRows ?? []) as Array<FlashCard & { langue?: string | null }>
+  const hasLangue = flashRaw.some((r) => r.langue !== undefined && r.langue !== null)
+  const flashCards = (hasLangue
+    ? flashRaw.filter((r) => r.langue === lang)
+    : flashRaw
+  ).slice(0, 5) as FlashCard[]
   const flashStreak: number = profile?.flash_streak ?? 0
 
   // A-t-il des cours analysés ? (pour distinguer "aucun cours" de "cours sans questions")

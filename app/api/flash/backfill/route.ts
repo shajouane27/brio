@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { generateFlashCards } from '@/lib/flash'
+import { langFromPays } from '@/lib/i18n'
 
 export const maxDuration = 60
 export const runtime = 'nodejs'
@@ -21,6 +22,7 @@ export async function GET() {
     .eq('id', user.id)
     .single()
   const pays: string = profile?.pays ?? 'fr-FR'
+  const langue = langFromPays(pays)
 
   // Cours de l'élève
   const { data: cours } = await supabase
@@ -50,6 +52,7 @@ export async function GET() {
           question: card.question,
           options: card.options,
           reponse: card.reponse,
+          langue,
         }))
       )
       traites++
