@@ -569,5 +569,9 @@
     "footer_cgu": "CGU",
     "footer_contact": "Contact",
     "footer_rights": "Tous droits réservés."
+  },
+  "Meta": {
+    "title": "Brio – Prépare tes examens",
+    "description": "Brio transforme les cours de ton enfant en exercices, contrôles et fiches de révision personnalisés. Du CP à la Terminale."
   }
 }

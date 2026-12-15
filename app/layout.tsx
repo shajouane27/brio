@@ -3,7 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import LanguageProvider from '@/components/LanguageProvider'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, getLocale } from 'next-intl/server'
+import { getMessages, getLocale, getTranslations } from 'next-intl/server'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,15 +11,18 @@ const inter = Inter({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: 'Brio – Prépare tes examens',
-  description: 'Application de préparation aux examens pour les élèves français du CP à la Terminale',
-  manifest: '/manifest.json',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: 'Brio',
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('Meta')
+  return {
+    title: t('title'),
+    description: t('description'),
+    manifest: '/manifest.json',
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: 'default',
+      title: 'Brio',
+    },
+  }
 }
 
 export const viewport: Viewport = {
