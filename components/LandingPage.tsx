@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import {
   Camera, CheckCircle, Zap, Star, ArrowRight, Check, Clock,
   Trophy, Brain, Menu, X, GraduationCap, FileText, MessageSquare,
@@ -68,6 +69,7 @@ function FadeIn({ children, delay = 0, className = '' }: { children: React.React
 
 /* ─── Navbar ─────────────────────────────────────────────────────────────── */
 function Navbar() {
+  const t = useTranslations('Landing')
   const [open, setOpen] = useState(false)
   return (
     <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
@@ -79,11 +81,11 @@ function Navbar() {
           <span className="font-bold text-slate-900 text-lg">Brio</span>
         </div>
         <div className="hidden md:flex items-center gap-6">
-          <a href="#how-it-works" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors">Comment ça marche</a>
-          <a href="#pricing" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors">Tarifs</a>
-          <Link href="/auth/login" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors font-medium">Se connecter</Link>
+          <a href="#how-it-works" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors">{t('nav_how')}</a>
+          <a href="#pricing" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors">{t('nav_pricing')}</a>
+          <Link href="/auth/login" className="text-sm text-slate-600 hover:text-indigo-600 transition-colors font-medium">{t('nav_login')}</Link>
           <Link href="/auth/register" className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm">
-            Essayer gratuitement
+            {t('nav_try')}
           </Link>
         </div>
         <button className="md:hidden p-2 text-slate-600" onClick={() => setOpen(!open)}>
@@ -92,11 +94,11 @@ function Navbar() {
       </div>
       {open && (
         <div className="md:hidden border-t border-slate-100 bg-white px-4 py-4 flex flex-col gap-4">
-          <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm text-slate-700">Comment ça marche</a>
-          <a href="#pricing" onClick={() => setOpen(false)} className="text-sm text-slate-700">Tarifs</a>
-          <Link href="/auth/login" onClick={() => setOpen(false)} className="text-sm font-medium text-indigo-600">Se connecter</Link>
+          <a href="#how-it-works" onClick={() => setOpen(false)} className="text-sm text-slate-700">{t('nav_how')}</a>
+          <a href="#pricing" onClick={() => setOpen(false)} className="text-sm text-slate-700">{t('nav_pricing')}</a>
+          <Link href="/auth/login" onClick={() => setOpen(false)} className="text-sm font-medium text-indigo-600">{t('nav_login')}</Link>
           <Link href="/auth/register" onClick={() => setOpen(false)} className="bg-indigo-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl text-center">
-            Essayer gratuitement
+            {t('nav_try')}
           </Link>
         </div>
       )}
@@ -106,6 +108,8 @@ function Navbar() {
 
 /* ─── iPhone mockup ──────────────────────────────────────────────────────── */
 function PhoneMockup() {
+  const t = useTranslations('Landing')
+  const items = t.raw('phone_items') as string[]
   return (
     <div className="relative mx-auto" style={{ width: 220, height: 440 }}>
       <div className="absolute inset-0 bg-slate-900 rounded-[36px] shadow-2xl" />
@@ -121,8 +125,8 @@ function PhoneMockup() {
         <div className="bg-indigo-600 px-3 pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-indigo-200 text-[9px]">Bonjour Emma 👋</p>
-              <p className="text-white text-[11px] font-bold">Mes cours</p>
+              <p className="text-indigo-200 text-[9px]">{t('phone_hello')}</p>
+              <p className="text-white text-[11px] font-bold">{t('phone_mescours')}</p>
             </div>
             <div className="w-7 h-7 bg-indigo-500 rounded-full flex items-center justify-center">
               <span className="text-white text-[9px] font-bold">E</span>
@@ -134,18 +138,18 @@ function PhoneMockup() {
             <div className="w-6 h-6 bg-indigo-100 rounded-lg flex items-center justify-center">
               <Camera size={12} className="text-indigo-600" />
             </div>
-            <p className="text-indigo-600 text-[9px] font-semibold">Photographier mon cours</p>
-            <p className="text-slate-400 text-[8px]">jusqu&apos;à 5 pages</p>
+            <p className="text-indigo-600 text-[9px] font-semibold">{t('phone_photo')}</p>
+            <p className="text-slate-400 text-[8px]">{t('phone_pages')}</p>
           </div>
           <div className="bg-white border border-slate-100 rounded-xl p-2 shadow-sm">
             <div className="flex items-center gap-1.5 mb-1.5">
               <div className="w-4 h-4 bg-green-100 rounded-md flex items-center justify-center">
                 <CheckCircle size={9} className="text-green-600" />
               </div>
-              <p className="text-[9px] font-semibold text-slate-800">Mathématiques — 3ème</p>
+              <p className="text-[9px] font-semibold text-slate-800">{t('phone_subject')}</p>
             </div>
             <div className="space-y-1">
-              {['Exercice 1 — Équations', 'Exercice 2 — Fonctions', 'Contrôle type'].map((item, i) => (
+              {items.map((item, i) => (
                 <div key={i} className="flex items-center gap-1">
                   <div className={`w-1.5 h-1.5 rounded-full ${i < 2 ? 'bg-green-400' : 'bg-indigo-400'}`} />
                   <p className="text-[8px] text-slate-600">{item}</p>
@@ -154,7 +158,7 @@ function PhoneMockup() {
             </div>
           </div>
           <div className="bg-gradient-to-r from-indigo-500 to-violet-600 rounded-xl p-2.5">
-            <p className="text-white text-[9px] font-semibold mb-1">Progression cette semaine</p>
+            <p className="text-white text-[9px] font-semibold mb-1">{t('phone_progress')}</p>
             <div className="flex items-end gap-1 h-10">
               {[40, 65, 55, 80, 70, 90, 75].map((h, i) => (
                 <div key={i} className="flex-1 bg-white/30 rounded-sm" style={{ height: `${h}%` }} />
@@ -170,6 +174,7 @@ function PhoneMockup() {
 
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 function Hero() {
+  const t = useTranslations('Landing')
   return (
     <section className="relative overflow-hidden pt-16 pb-24 px-4 sm:px-6 bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-500">
 
@@ -190,30 +195,30 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-5 drop-shadow-sm">
-              Votre enfant{' '}
+              {t('hero_title_1')}{' '}
               <span className="underline decoration-yellow-300 decoration-4 underline-offset-4">
-                photographie son cours.
+                {t('hero_title_hl')}
               </span>{' '}
-              Brio s&apos;occupe du reste.
+              {t('hero_title_2')}
             </h1>
             <p className="text-lg text-indigo-100 leading-relaxed mb-8">
-              Exercices personnalisés, contrôles types, correction automatique et suivi de progression — du CP à la Terminale.
+              {t('hero_sub')}
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/auth/register"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-yellow-50 text-indigo-700 font-bold px-6 py-3.5 rounded-2xl transition-all shadow-xl text-base">
-                Essayer gratuitement
+                {t('hero_try')}
                 <ArrowRight size={18} />
               </Link>
               <a href="#how-it-works"
                 className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white font-semibold px-6 py-3.5 rounded-2xl border border-white/30 transition-all text-base backdrop-blur-sm">
-                Comment ça marche
+                {t('hero_how')}
                 <ChevronDown size={18} />
               </a>
             </div>
             <div className="mt-8 flex items-center gap-6 text-sm text-indigo-200">
-              <div className="flex items-center gap-1.5"><Check size={14} className="text-yellow-300" />Gratuit pour commencer</div>
-              <div className="flex items-center gap-1.5"><Check size={14} className="text-yellow-300" />Sans carte bancaire</div>
+              <div className="flex items-center gap-1.5"><Check size={14} className="text-yellow-300" />{t('hero_free')}</div>
+              <div className="flex items-center gap-1.5"><Check size={14} className="text-yellow-300" />{t('hero_nocard')}</div>
             </div>
           </div>
 
@@ -230,7 +235,7 @@ function Hero() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-800">18/20</p>
-                  <p className="text-[10px] text-slate-500">Contrôle corrigé</p>
+                  <p className="text-[10px] text-slate-500">{t('hero_badge_corrige')}</p>
                 </div>
               </div>
               <div className="absolute -right-8 bottom-20 bg-white rounded-2xl shadow-xl px-3 py-2 flex items-center gap-2">
@@ -238,8 +243,8 @@ function Hero() {
                   <Zap size={16} className="text-amber-600" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Exercices prêts</p>
-                  <p className="text-[10px] text-slate-500">En 30 secondes</p>
+                  <p className="text-xs font-bold text-slate-800">{t('hero_badge_ready')}</p>
+                  <p className="text-[10px] text-slate-500">{t('hero_badge_ready_sub')}</p>
                 </div>
               </div>
             </div>
@@ -252,45 +257,24 @@ function Hero() {
 
 /* ─── Problème ───────────────────────────────────────────────────────────── */
 function Problem() {
-  const problems = [
-    {
-      icon: Brain,
-      title: 'Mon enfant ne sait pas par où commencer',
-      desc: 'Face à 20 pages de cours, impossible de savoir quoi réviser. Brio structure les révisions automatiquement.',
-      bg: '#FFF0E6',
-      border: '#F97316',
-      iconBg: '#FED7AA',
-      iconColor: '#EA580C',
-    },
-    {
-      icon: Clock,
-      title: 'Les cours particuliers coûtent trop cher',
-      desc: "Un prof particulier, c'est 30€–50€/h. Brio offre un accompagnement personnalisé à une fraction du prix.",
-      bg: '#FFE6F0',
-      border: '#EC4899',
-      iconBg: '#FBCFE8',
-      iconColor: '#BE185D',
-    },
-    {
-      icon: Trophy,
-      title: "Je n'ai pas toujours le temps de l'aider",
-      desc: 'Entre travail et vie de famille, suivre les révisions est complexe. Brio accompagne votre enfant de façon autonome.',
-      bg: '#E6F0FF',
-      border: '#3B82F6',
-      iconBg: '#BFDBFE',
-      iconColor: '#1D4ED8',
-    },
+  const t = useTranslations('Landing')
+  const texts = t.raw('problems') as { title: string; desc: string }[]
+  const styles = [
+    { icon: Brain, bg: '#FFF0E6', border: '#F97316', iconBg: '#FED7AA', iconColor: '#EA580C' },
+    { icon: Clock, bg: '#FFE6F0', border: '#EC4899', iconBg: '#FBCFE8', iconColor: '#BE185D' },
+    { icon: Trophy, bg: '#E6F0FF', border: '#3B82F6', iconBg: '#BFDBFE', iconColor: '#1D4ED8' },
   ]
+  const problems = texts.map((tx, i) => ({ ...tx, ...styles[i] }))
 
   return (
     <section className="py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <FadeIn className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
-            Les parents font face à un défi quotidien
+            {t('problem_title')}
           </h2>
           <p className="text-lg text-slate-500 max-w-xl mx-auto">
-            Vous n&apos;êtes pas seuls. Brio est conçu pour répondre aux vraies difficultés des familles.
+            {t('problem_sub')}
           </p>
         </FadeIn>
         <div className="grid sm:grid-cols-3 gap-6">
@@ -315,35 +299,14 @@ function Problem() {
 
 /* ─── Comment ça marche ──────────────────────────────────────────────────── */
 function HowItWorks() {
-  const steps = [
-    {
-      number: '1',
-      emoji: '📸',
-      icon: Camera,
-      title: 'Photographiez le cours',
-      desc: "Votre enfant prend en photo son cours, jusqu'à 5 pages. Brio extrait automatiquement le contenu.",
-      gradient: 'from-violet-500 to-indigo-500',
-      shadow: 'shadow-indigo-200',
-    },
-    {
-      number: '2',
-      emoji: '✨',
-      icon: FileText,
-      title: 'Brio génère les exercices',
-      desc: 'En quelques secondes, Brio crée des exercices personnalisés ou un contrôle type adapté au programme.',
-      gradient: 'from-indigo-500 to-blue-500',
-      shadow: 'shadow-blue-200',
-    },
-    {
-      number: '3',
-      emoji: '✅',
-      icon: CheckCircle,
-      title: 'Correction avec explications',
-      desc: 'Chaque réponse est corrigée automatiquement avec des explications pédagogiques détaillées.',
-      gradient: 'from-blue-500 to-emerald-500',
-      shadow: 'shadow-emerald-200',
-    },
+  const t = useTranslations('Landing')
+  const texts = t.raw('steps') as { title: string; desc: string }[]
+  const styles = [
+    { number: '1', emoji: '📸', gradient: 'from-violet-500 to-indigo-500', shadow: 'shadow-indigo-200' },
+    { number: '2', emoji: '✨', gradient: 'from-indigo-500 to-blue-500', shadow: 'shadow-blue-200' },
+    { number: '3', emoji: '✅', gradient: 'from-blue-500 to-emerald-500', shadow: 'shadow-emerald-200' },
   ]
+  const steps = texts.map((tx, i) => ({ ...tx, ...styles[i] }))
 
   return (
     <section id="how-it-works" className="py-20 px-4 sm:px-6" style={{ backgroundColor: '#F5F0FF' }}>
@@ -356,10 +319,10 @@ function HowItWorks() {
         <FadeIn className="text-center mb-16">
           <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
             <Zap size={14} />
-            <span>Simple et rapide</span>
+            <span>{t('how_badge')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Simple comme 1, 2, 3
+            {t('how_title')}
           </h2>
         </FadeIn>
 
@@ -400,38 +363,17 @@ function HowItWorks() {
 
 /* ─── Fonctionnalités ────────────────────────────────────────────────────── */
 function Features() {
-  const features = [
-    {
-      icon: Camera, title: 'Photo du cours',
-      desc: "Photographiez jusqu'à 5 pages. Brio extrait et analyse le contenu automatiquement.",
-      iconBg: '#EEF2FF', iconColor: '#4F46E5', cardBg: 'white', accent: '#EEF2FF',
-    },
-    {
-      icon: FileText, title: 'Contrôles types',
-      desc: 'Des contrôles générés sur mesure, alignés sur le programme officiel de chaque niveau.',
-      iconBg: '#F5F0FF', iconColor: '#7C3AED', cardBg: 'white', accent: '#F5F0FF',
-    },
-    {
-      icon: MessageSquare, title: 'Correction pédagogique',
-      desc: 'Chaque erreur est expliquée avec des conseils adaptés pour progresser vraiment.',
-      iconBg: '#ECFDF5', iconColor: '#059669', cardBg: 'white', accent: '#ECFDF5',
-    },
-    {
-      icon: TrendingUp, title: 'Suivi de progression',
-      desc: 'Graphiques et statistiques pour visualiser les progrès au fil du temps.',
-      iconBg: '#EFF6FF', iconColor: '#2563EB', cardBg: 'white', accent: '#EFF6FF',
-    },
-    {
-      icon: Shield, title: 'Espace parent',
-      desc: 'Suivez les activités et résultats de vos enfants depuis votre tableau de bord dédié.',
-      iconBg: '#FFF7ED', iconColor: '#EA580C', cardBg: 'white', accent: '#FFF7ED',
-    },
-    {
-      icon: Globe, title: 'France & Portugal',
-      desc: "Adapté aux programmes scolaires français et portugais. D'autres pays arrivent bientôt.",
-      iconBg: '#FFF1F2', iconColor: '#E11D48', cardBg: 'white', accent: '#FFF1F2',
-    },
+  const t = useTranslations('Landing')
+  const texts = t.raw('features') as { title: string; desc: string }[]
+  const styles = [
+    { icon: Camera, iconBg: '#EEF2FF', iconColor: '#4F46E5' },
+    { icon: FileText, iconBg: '#F5F0FF', iconColor: '#7C3AED' },
+    { icon: MessageSquare, iconBg: '#ECFDF5', iconColor: '#059669' },
+    { icon: TrendingUp, iconBg: '#EFF6FF', iconColor: '#2563EB' },
+    { icon: Shield, iconBg: '#FFF7ED', iconColor: '#EA580C' },
+    { icon: Globe, iconBg: '#FFF1F2', iconColor: '#E11D48' },
   ]
+  const features = texts.map((tx, i) => ({ ...tx, ...styles[i] }))
 
   return (
     <section className="py-20 px-4 sm:px-6 bg-slate-50 relative overflow-hidden">
@@ -443,10 +385,10 @@ function Features() {
       <div className="max-w-6xl mx-auto relative">
         <FadeIn className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
-            Tout ce dont votre enfant a besoin
+            {t('features_title')}
           </h2>
           <p className="text-lg text-slate-500 max-w-xl mx-auto">
-            Une suite complète d&apos;outils pédagogiques dans une seule application.
+            {t('features_sub')}
           </p>
         </FadeIn>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -471,27 +413,15 @@ function Features() {
 
 /* ─── Niveaux scolaires ──────────────────────────────────────────────────── */
 function SchoolLevels() {
-  const levels = [
-    {
-      cycle: 'École primaire', emoji: '🌱',
-      grades: ['CP', 'CE1', 'CE2', 'CM1', 'CM2'],
-      badge: 'bg-green-100 text-green-800 border border-green-200',
-      card: '#F0FDF4', header: '#16A34A',
-    },
-    {
-      cycle: 'Collège', emoji: '📐',
-      grades: ['6ème', '5ème', '4ème', '3ème'],
-      badge: 'bg-blue-100 text-blue-800 border border-blue-200',
-      card: '#EFF6FF', header: '#2563EB',
-    },
-    {
-      cycle: 'Lycée', emoji: '🎓',
-      grades: ['2nde', '1ère', 'Terminale'],
-      badge: 'bg-violet-100 text-violet-800 border border-violet-200',
-      card: '#F5F0FF', header: '#7C3AED',
-    },
+  const t = useTranslations('Landing')
+  const texts = t.raw('levels') as { cycle: string; grades: string[] }[]
+  const styles = [
+    { emoji: '🌱', badge: 'bg-green-100 text-green-800 border border-green-200', card: '#F0FDF4', header: '#16A34A' },
+    { emoji: '📐', badge: 'bg-blue-100 text-blue-800 border border-blue-200', card: '#EFF6FF', header: '#2563EB' },
+    { emoji: '🎓', badge: 'bg-violet-100 text-violet-800 border border-violet-200', card: '#F5F0FF', header: '#7C3AED' },
   ]
-  const subjects = ['Mathématiques', 'Français', 'Histoire-Géo', 'Sciences', 'Physique-Chimie', 'SVT', 'Anglais', 'Espagnol', 'Philosophie', 'Économie']
+  const levels = texts.map((tx, i) => ({ ...tx, ...styles[i] }))
+  const subjects = t.raw('subjects') as string[]
 
   return (
     <section className="py-20 px-4 sm:px-6"
@@ -500,13 +430,13 @@ function SchoolLevels() {
         <FadeIn className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 text-sm font-semibold px-4 py-2 rounded-full mb-4">
             <GraduationCap size={14} />
-            <span>Tous les niveaux</span>
+            <span>{t('levels_badge')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
-            Du CP à la Terminale
+            {t('levels_title')}
           </h2>
           <p className="text-lg text-slate-600">
-            Brio s&apos;adapte au niveau et au programme de chaque élève.
+            {t('levels_sub')}
           </p>
         </FadeIn>
 
@@ -530,7 +460,7 @@ function SchoolLevels() {
 
         <FadeIn>
           <div className="text-center">
-            <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Toutes les matières</p>
+            <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">{t('levels_subjects_label')}</p>
             <div className="flex flex-wrap justify-center gap-2">
               {subjects.map((s, i) => {
                 const colors = ['bg-indigo-100 text-indigo-700', 'bg-violet-100 text-violet-700', 'bg-blue-100 text-blue-700', 'bg-emerald-100 text-emerald-700', 'bg-orange-100 text-orange-700']
@@ -550,49 +480,19 @@ function SchoolLevels() {
 
 /* ─── Tarifs ─────────────────────────────────────────────────────────────── */
 function Pricing() {
-  const plans = [
-    {
-      name: 'Gratuit',
-      price: '0€',
-      period: '',
-      desc: 'Pour découvrir Brio sans engagement',
-      features: ['3 contrôles par mois', 'Correction automatique', 'Tableau de bord basique', '1 enfant'],
-      cta: 'Commencer gratuitement',
-      href: '/auth/register',
-      highlight: false,
-    },
-    {
-      name: 'Premium',
-      price: '9,99€',
-      period: '/mois',
-      desc: "L'essentiel pour progresser vraiment",
-      features: ['Contrôles illimités', 'Fiches de révision', 'Questions flash', 'Espace parent complet', "Jusqu'à 3 enfants"],
-      cta: 'Essayer 7 jours gratuits',
-      href: '/auth/register',
-      highlight: true,
-      badge: '⭐ Le plus populaire',
-    },
-    {
-      name: 'Enseignant Pro',
-      price: '24,99€',
-      period: '/mois',
-      desc: 'Pour les enseignants et tuteurs',
-      features: ['Classe entière', 'Statistiques détaillées', 'Export groupé', 'Suivi individuel', 'Support prioritaire'],
-      cta: "Contacter l'équipe",
-      href: '/auth/register',
-      highlight: false,
-    },
-  ]
+  const t = useTranslations('Landing')
+  const texts = t.raw('plans') as { name: string; price: string; period: string; desc: string; features: string[]; cta: string; badge: string }[]
+  const plans = texts.map((p, i) => ({ ...p, href: '/auth/register', highlight: i === 1 }))
 
   return (
     <section id="pricing" className="py-20 px-4 sm:px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <FadeIn className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">
-            Des tarifs pour chaque famille
+            {t('pricing_title')}
           </h2>
           <p className="text-lg text-slate-500">
-            Commencez gratuitement, évoluez quand vous en avez besoin.
+            {t('pricing_sub')}
           </p>
         </FadeIn>
 
@@ -651,32 +551,14 @@ function Pricing() {
 
 /* ─── Témoignages ────────────────────────────────────────────────────────── */
 function Testimonials() {
-  const testimonials = [
-    {
-      name: 'Sophie M.',
-      role: 'Maman de Lucas, 4ème',
-      content: "Depuis que Lucas utilise Brio, il est beaucoup plus autonome dans ses révisions. Il n'attend plus que je sois disponible pour l'aider en maths. Ses notes ont vraiment progressé ce trimestre !",
-      rating: 5,
-      avatarBg: '#EEF2FF',
-      avatarColor: '#4F46E5',
-    },
-    {
-      name: 'Karim B.',
-      role: 'Papa de Yasmine, Terminale',
-      content: "Brio a changé la façon dont ma fille révise. Elle photographie ses cours le soir et fait les exercices générés. La correction avec les explications l'aide à vraiment comprendre.",
-      rating: 5,
-      avatarBg: '#F0FDF4',
-      avatarColor: '#16A34A',
-    },
-    {
-      name: 'Marie-Christine D.',
-      role: 'Maman de deux enfants, CM2 et 5ème',
-      content: "Un seul abonnement pour mes deux enfants, deux programmes différents. Brio s'adapte à chacun. Le tableau de bord parent me permet de suivre leur progression.",
-      rating: 5,
-      avatarBg: '#FFF7ED',
-      avatarColor: '#EA580C',
-    },
+  const t = useTranslations('Landing')
+  const texts = t.raw('testimonials') as { name: string; role: string; content: string }[]
+  const styles = [
+    { rating: 5, avatarBg: '#EEF2FF', avatarColor: '#4F46E5' },
+    { rating: 5, avatarBg: '#F0FDF4', avatarColor: '#16A34A' },
+    { rating: 5, avatarBg: '#FFF7ED', avatarColor: '#EA580C' },
   ]
+  const testimonials = texts.map((tx, i) => ({ ...tx, ...styles[i] }))
 
   return (
     <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: '#F3F4F8' }}>
@@ -684,31 +566,31 @@ function Testimonials() {
         <FadeIn className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-800 text-sm font-semibold px-4 py-2 rounded-full mb-4">
             <Award size={14} />
-            <span>Ce que disent les parents</span>
+            <span>{t('testi_badge')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Des familles qui font confiance à Brio
+            {t('testi_title')}
           </h2>
         </FadeIn>
 
         <div className="grid sm:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
+          {testimonials.map((tm, i) => (
             <FadeIn key={i} delay={i * 100}>
               <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 h-full hover:shadow-md transition-shadow">
                 <div className="flex gap-0.5 mb-4">
-                  {Array.from({ length: t.rating }).map((_, j) => (
+                  {Array.from({ length: tm.rating }).map((_, j) => (
                     <Star key={j} size={16} className="fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-slate-700 text-sm leading-relaxed mb-5 italic">&ldquo;{t.content}&rdquo;</p>
+                <p className="text-slate-700 text-sm leading-relaxed mb-5 italic">&ldquo;{tm.content}&rdquo;</p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shadow-sm"
-                    style={{ backgroundColor: t.avatarBg, color: t.avatarColor }}>
-                    {t.name[0]}
+                    style={{ backgroundColor: tm.avatarBg, color: tm.avatarColor }}>
+                    {tm.name[0]}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.role}</p>
+                    <p className="text-sm font-bold text-slate-900">{tm.name}</p>
+                    <p className="text-xs text-slate-500">{tm.role}</p>
                   </div>
                 </div>
               </div>
@@ -722,6 +604,7 @@ function Testimonials() {
 
 /* ─── CTA final ──────────────────────────────────────────────────────────── */
 function FinalCTA() {
+  const t = useTranslations('Landing')
   return (
     <section className="py-24 px-4 sm:px-6 relative overflow-hidden brio-gradient-anim"
       style={{ background: 'linear-gradient(135deg, #7c3aed, #6366f1, #3b82f6, #6366f1, #7c3aed)' }}>
@@ -741,23 +624,23 @@ function FinalCTA() {
         <div className="max-w-2xl mx-auto text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/20 text-white text-sm font-semibold px-4 py-2 rounded-full mb-6 backdrop-blur-sm border border-white/30">
             <Sparkles size={14} />
-            <span>Commencez aujourd&apos;hui</span>
+            <span>{t('cta_badge')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 drop-shadow-sm">
-            Prêt à transformer les révisions de votre enfant ?
+            {t('cta_title')}
           </h2>
           <p className="text-indigo-200 text-lg mb-10">
-            Rejoignez les familles qui ont déjà adopté Brio pour accompagner leurs enfants vers le succès scolaire.
+            {t('cta_sub')}
           </p>
           <div className="relative inline-block">
             <Link href="/auth/register"
               className="inline-flex items-center gap-2 bg-white hover:bg-yellow-50 text-indigo-700 font-extrabold px-10 py-4 rounded-2xl transition-all shadow-2xl text-base hover:scale-105 active:scale-100">
-              Essayer gratuitement pendant 7 jours
+              {t('cta_btn')}
               <ArrowRight size={20} />
             </Link>
           </div>
           <p className="mt-5 text-indigo-300 text-sm">
-            Sans carte bancaire · Annulable à tout moment
+            {t('cta_note')}
           </p>
         </div>
       </FadeIn>
@@ -767,6 +650,7 @@ function FinalCTA() {
 
 /* ─── Footer ─────────────────────────────────────────────────────────────── */
 function Footer() {
+  const t = useTranslations('Landing')
   return (
     <footer className="bg-slate-900 text-slate-400 py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
@@ -776,17 +660,17 @@ function Footer() {
               <span className="text-white text-xs font-bold">B</span>
             </div>
             <span className="font-bold text-white">Brio</span>
-            <span className="text-slate-600 text-sm">· L&apos;IA au service de la réussite scolaire</span>
+            <span className="text-slate-600 text-sm">· {t('footer_tagline')}</span>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Mentions légales</a>
-            <a href="#" className="hover:text-white transition-colors">Politique de confidentialité</a>
-            <a href="#" className="hover:text-white transition-colors">CGU</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer_legal')}</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer_privacy')}</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer_cgu')}</a>
+            <a href="#" className="hover:text-white transition-colors">{t('footer_contact')}</a>
           </div>
         </div>
         <div className="mt-8 pt-6 border-t border-slate-800 text-center text-sm text-slate-600">
-          © {new Date().getFullYear()} Brio. Tous droits réservés.
+          © {new Date().getFullYear()} Brio. {t('footer_rights')}
         </div>
       </div>
     </footer>
