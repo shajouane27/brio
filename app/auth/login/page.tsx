@@ -112,7 +112,13 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p className="text-center text-sm text-slate-500 mt-6">
+          <p className="text-center text-sm mt-4">
+            <Link href="/auth/forgot" className="text-slate-500 hover:text-indigo-600 font-medium">
+              {t('oublie_lien')}
+            </Link>
+          </p>
+
+          <p className="text-center text-sm text-slate-500 mt-4">
             {t('pas_encore_compte')}{' '}
             <Link href="/auth/register" className="text-indigo-600 hover:text-indigo-700 font-medium">
               {t('sinscrire')}

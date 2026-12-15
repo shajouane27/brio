@@ -48,7 +48,24 @@
     "niveau_label": "Nível escolar",
     "detection_pays": "Detetámos que estás em {pays} — podes modificar esta escolha.",
     "creer_btn": "Criar a minha conta",
-    "creation_loading": "A criar…"
+    "creation_loading": "A criar…",
+    "oublie_lien": "Esqueceste a palavra-passe?",
+    "oublie_titre": "Repor a palavra-passe",
+    "oublie_desc": "Introduz o teu email: enviamos-te um link para escolheres uma nova palavra-passe.",
+    "oublie_envoyer": "Enviar o link",
+    "oublie_envoi": "A enviar…",
+    "oublie_succes": "Se existir uma conta para este email, acabámos de enviar um link de reposição. Verifica a tua caixa de correio.",
+    "oublie_retour_login": "Voltar ao início de sessão",
+    "reset_titre": "Nova palavra-passe",
+    "reset_desc": "Escolhe uma nova palavra-passe para a tua conta.",
+    "reset_nouveau_mdp": "Nova palavra-passe",
+    "reset_confirmer_mdp": "Confirma a palavra-passe",
+    "reset_valider": "Atualizar a palavra-passe",
+    "reset_loading": "A atualizar…",
+    "reset_succes": "Palavra-passe atualizada! A redirecionar…",
+    "reset_erreur_match": "As duas palavras-passe não coincidem.",
+    "reset_erreur_court": "A palavra-passe deve ter pelo menos 6 caracteres.",
+    "reset_erreur_session": "Link expirado ou inválido. Pede um novo link de reposição."
   },
   "Dashboard": {
     "bonjour": "Olá",
@@ -341,5 +358,216 @@
     "ajouter_enfant": "Adicionar um educando",
     "ajouter_desc": "Peça ao seu educando para gerar um código nas definições e introduza-o aqui.",
     "lier": "Associar"
+  },
+  "Landing": {
+    "nav_how": "Como funciona",
+    "nav_pricing": "Preços",
+    "nav_login": "Iniciar sessão",
+    "nav_try": "Experimentar gratuitamente",
+    "phone_hello": "Olá Emma 👋",
+    "phone_mescours": "As minhas aulas",
+    "phone_photo": "Fotografar a minha aula",
+    "phone_pages": "até 5 páginas",
+    "phone_subject": "Matemática — 9º ano",
+    "phone_items": [
+      "Exercício 1 — Equações",
+      "Exercício 2 — Funções",
+      "Teste tipo"
+    ],
+    "phone_progress": "Progresso esta semana",
+    "hero_title_1": "O seu filho",
+    "hero_title_hl": "fotografa a aula.",
+    "hero_title_2": "O Brio trata do resto.",
+    "hero_sub": "Exercícios personalizados, testes tipo, correção automática e acompanhamento do progresso — do 1º ao 12º ano.",
+    "hero_try": "Experimentar gratuitamente",
+    "hero_how": "Como funciona",
+    "hero_free": "Gratuito para começar",
+    "hero_nocard": "Sem cartão de crédito",
+    "hero_badge_corrige": "Teste corrigido",
+    "hero_badge_ready": "Exercícios prontos",
+    "hero_badge_ready_sub": "Em 30 segundos",
+    "problem_title": "Os pais enfrentam um desafio diário",
+    "problem_sub": "Não estão sozinhos. O Brio foi concebido para responder às verdadeiras dificuldades das famílias.",
+    "problems": [
+      {
+        "title": "O meu filho não sabe por onde começar",
+        "desc": "Perante 20 páginas de matéria, é impossível saber o que rever. O Brio estrutura as revisões automaticamente."
+      },
+      {
+        "title": "As explicações particulares custam demasiado",
+        "desc": "Um explicador particular custa 30€–50€/h. O Brio oferece acompanhamento personalizado por uma fração do preço."
+      },
+      {
+        "title": "Nem sempre tenho tempo para o ajudar",
+        "desc": "Entre o trabalho e a vida familiar, acompanhar as revisões é complicado. O Brio acompanha o seu filho de forma autónoma."
+      }
+    ],
+    "how_badge": "Simples e rápido",
+    "how_title": "Simples como 1, 2, 3",
+    "steps": [
+      {
+        "title": "Fotografe a aula",
+        "desc": "O seu filho fotografa a aula, até 5 páginas. O Brio extrai automaticamente o conteúdo."
+      },
+      {
+        "title": "O Brio gera os exercícios",
+        "desc": "Em poucos segundos, o Brio cria exercícios personalizados ou um teste tipo adaptado ao programa."
+      },
+      {
+        "title": "Correção com explicações",
+        "desc": "Cada resposta é corrigida automaticamente com explicações pedagógicas detalhadas."
+      }
+    ],
+    "features_title": "Tudo o que o seu filho precisa",
+    "features_sub": "Um conjunto completo de ferramentas pedagógicas numa só aplicação.",
+    "features": [
+      {
+        "title": "Foto da aula",
+        "desc": "Fotografe até 5 páginas. O Brio extrai e analisa o conteúdo automaticamente."
+      },
+      {
+        "title": "Testes tipo",
+        "desc": "Testes gerados à medida, alinhados com o programa oficial de cada nível."
+      },
+      {
+        "title": "Correção pedagógica",
+        "desc": "Cada erro é explicado com conselhos adaptados para progredir a sério."
+      },
+      {
+        "title": "Acompanhamento do progresso",
+        "desc": "Gráficos e estatísticas para visualizar os progressos ao longo do tempo."
+      },
+      {
+        "title": "Espaço dos pais",
+        "desc": "Acompanhe as atividades e os resultados dos seus filhos a partir do seu painel dedicado."
+      },
+      {
+        "title": "França e Portugal",
+        "desc": "Adaptado aos programas escolares francês e português. Outros países em breve."
+      }
+    ],
+    "levels_badge": "Todos os níveis",
+    "levels_title": "Do 1º ao 12º ano",
+    "levels_sub": "O Brio adapta-se ao nível e ao programa de cada aluno.",
+    "levels": [
+      {
+        "cycle": "Ensino Básico (1º ciclo)",
+        "grades": [
+          "1º ano",
+          "2º ano",
+          "3º ano",
+          "4º ano"
+        ]
+      },
+      {
+        "cycle": "2º e 3º ciclos",
+        "grades": [
+          "5º ano",
+          "6º ano",
+          "7º ano",
+          "8º ano",
+          "9º ano"
+        ]
+      },
+      {
+        "cycle": "Ensino Secundário",
+        "grades": [
+          "10º ano",
+          "11º ano",
+          "12º ano"
+        ]
+      }
+    ],
+    "levels_subjects_label": "Todas as disciplinas",
+    "subjects": [
+      "Matemática",
+      "Português",
+      "História-Geografia",
+      "Ciências",
+      "Físico-Química",
+      "Ciências Naturais",
+      "Inglês",
+      "Espanhol",
+      "Filosofia",
+      "Economia"
+    ],
+    "pricing_title": "Preços para todas as famílias",
+    "pricing_sub": "Comece gratuitamente, evolua quando precisar.",
+    "plans": [
+      {
+        "name": "Gratuito",
+        "price": "0€",
+        "period": "",
+        "desc": "Para descobrir o Brio sem compromisso",
+        "features": [
+          "3 testes por mês",
+          "Correção automática",
+          "Painel básico",
+          "1 filho"
+        ],
+        "cta": "Começar gratuitamente",
+        "badge": ""
+      },
+      {
+        "name": "Premium",
+        "price": "9,99€",
+        "period": "/mês",
+        "desc": "O essencial para progredir a sério",
+        "features": [
+          "Testes ilimitados",
+          "Fichas de revisão",
+          "Perguntas rápidas",
+          "Espaço dos pais completo",
+          "Até 3 filhos"
+        ],
+        "cta": "Experimentar 7 dias grátis",
+        "badge": "⭐ O mais popular"
+      },
+      {
+        "name": "Professor Pro",
+        "price": "24,99€",
+        "period": "/mês",
+        "desc": "Para professores e explicadores",
+        "features": [
+          "Turma inteira",
+          "Estatísticas detalhadas",
+          "Exportação em grupo",
+          "Acompanhamento individual",
+          "Apoio prioritário"
+        ],
+        "cta": "Contactar a equipa",
+        "badge": ""
+      }
+    ],
+    "testi_badge": "O que dizem os pais",
+    "testi_title": "Famílias que confiam no Brio",
+    "testimonials": [
+      {
+        "name": "Sofia M.",
+        "role": "Mãe do Lucas, 8º ano",
+        "content": "Desde que o Lucas usa o Brio, está muito mais autónomo nas revisões. Já não espera que eu esteja disponível para o ajudar a matemática. As notas melhoraram mesmo este período!"
+      },
+      {
+        "name": "Karim B.",
+        "role": "Pai da Yasmine, 12º ano",
+        "content": "O Brio mudou a forma como a minha filha estuda. Fotografa as aulas à noite e faz os exercícios gerados. A correção com as explicações ajuda-a a compreender de verdade."
+      },
+      {
+        "name": "Maria Cristina D.",
+        "role": "Mãe de dois filhos, 5º e 7º ano",
+        "content": "Uma só subscrição para os meus dois filhos, dois programas diferentes. O Brio adapta-se a cada um. O painel dos pais permite-me acompanhar o progresso deles."
+      }
+    ],
+    "cta_badge": "Comece hoje",
+    "cta_title": "Pronto para transformar as revisões do seu filho?",
+    "cta_sub": "Junte-se às famílias que já adotaram o Brio para acompanhar os seus filhos rumo ao sucesso escolar.",
+    "cta_btn": "Experimentar gratuitamente durante 7 dias",
+    "cta_note": "Sem cartão de crédito · Cancelável a qualquer momento",
+    "footer_tagline": "A IA ao serviço do sucesso escolar",
+    "footer_legal": "Avisos legais",
+    "footer_privacy": "Política de privacidade",
+    "footer_cgu": "Termos e Condições",
+    "footer_contact": "Contacto",
+    "footer_rights": "Todos os direitos reservados."
   }
 }

@@ -133,7 +133,9 @@ export async function updateSession(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl
-  const isAuthPage = pathname.startsWith('/auth')
+  // /auth/reset-password nécessite une session (récupération) : on ne le traite
+  // PAS comme une page d'auth à fuir pour un utilisateur connecté.
+  const isAuthPage = pathname.startsWith('/auth') && !pathname.startsWith('/auth/reset-password')
   const isPendingPage = pathname.startsWith('/en-attente')
   const isAdminPage = pathname.startsWith('/admin')
   const isProtected = ['/dashboard', '/upload', '/parametres', '/exercices', '/controle', '/cours'].some(
